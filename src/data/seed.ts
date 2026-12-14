@@ -37,6 +37,7 @@ export const users: User[] = [alice, bob, chloe, david];
 export const posts: Post[] = [
   {
     id: "p-1",
+    kind: "text",
     author: alice,
     content: "Premier post sur Chirpy !",
     createdAt: "2026-12-14T08:30:00Z",
@@ -45,6 +46,7 @@ export const posts: Post[] = [
   },
   {
     id: "p-2",
+    kind: "text",
     author: bob,
     content: "JSX, c'est juste du JavaScript.",
     createdAt: "2026-12-14T09:10:00Z",
@@ -53,24 +55,31 @@ export const posts: Post[] = [
   },
   {
     id: "p-3",
+    kind: "image",
     author: chloe,
     content:
-      "Un bon composant fait une seule chose bien, avec des props claires et typées.",
+      "Maquette de composants prête : chaque bloc a une responsabilité claire et des props typées.",
+    imageUrl: "/images/components-tree.svg",
+    imageAlt: "Schéma de l'arbre de composants Chirpy",
     createdAt: "2026-12-13T16:45:00Z",
     likes: 19,
     comments: 4,
   },
   {
     id: "p-4",
+    kind: "image",
     author: david,
     content:
-      "Vite + TypeScript en mode strict : le retour d'erreur instantané fait gagner un temps fou.",
+      "Setup matinal avec Vite + TypeScript en mode strict. Le retour d'erreur instantané fait gagner un temps fou.",
+    imageUrl: "/images/workspace.svg",
+    imageAlt: "Illustration d'un espace de travail développeur",
     createdAt: "2026-12-11T14:20:00Z",
     likes: 28,
     comments: 6,
   },
   {
     id: "p-5",
+    kind: "text",
     author: alice,
     content:
       "Astuce du jour : toujours mettre une key stable sur les listes rendues avec .map().",

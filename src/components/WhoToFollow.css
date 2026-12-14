@@ -1,0 +1,22 @@
+.who-to-follow {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.who-to-follow__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.who-to-follow__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
