@@ -4,9 +4,15 @@ import "./UserSuggestion.css";
 
 interface UserSuggestionProps {
   user: User;
+  followed: boolean;
+  onToggleFollow: () => void;
 }
 
-export function UserSuggestion({ user }: UserSuggestionProps) {
+export function UserSuggestion({
+  user,
+  followed,
+  onToggleFollow,
+}: UserSuggestionProps) {
   return (
     <li className="user-suggestion">
       <Avatar user={user} size={40} />
@@ -14,8 +20,13 @@ export function UserSuggestion({ user }: UserSuggestionProps) {
         <strong className="user-suggestion__name">{user.displayName}</strong>
         <span className="user-suggestion__username">@{user.username}</span>
       </div>
-      <button type="button" className="user-suggestion__follow">
-        Suivre
+      <button
+        type="button"
+        className="user-suggestion__follow btn--outline"
+        aria-pressed={followed}
+        onClick={onToggleFollow}
+      >
+        {followed ? "Suivi" : "Suivre"}
       </button>
     </li>
   );

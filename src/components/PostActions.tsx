@@ -5,6 +5,7 @@ interface PostActionsProps {
   comments: number;
   liked: boolean;
   onToggleLike: () => void;
+  onDelete?: () => void;
 }
 
 export function PostActions({
@@ -12,6 +13,7 @@ export function PostActions({
   comments,
   liked,
   onToggleLike,
+  onDelete,
 }: PostActionsProps) {
   return (
     <footer className="post-actions">
@@ -26,6 +28,15 @@ export function PostActions({
       <button type="button" className="post-actions__btn">
         <span aria-hidden="true">💬</span> {comments}
       </button>
+      {onDelete && (
+        <button
+          type="button"
+          className="post-actions__btn post-actions__btn--delete"
+          onClick={onDelete}
+        >
+          Supprimer
+        </button>
+      )}
     </footer>
   );
 }

@@ -1,14 +1,18 @@
 import { useState } from "react";
 import { Feed } from "./components/Feed";
+import { FeedToolbar } from "./components/FeedToolbar";
 import { Header } from "./components/Header";
 import { Layout } from "./components/Layout";
 import { NewPostForm } from "./components/NewPostForm";
 import { WhoToFollow } from "./components/WhoToFollow";
 import { currentUser, posts as initialPosts, users } from "./data/seed";
-import type { Post } from "./types";
+import type { Post, SortMode } from "./types";
 
 function App() {
   const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const [query, setQuery] = useState("");
+  const [sortMode, setSortMode] = useState<SortMode>("recent");
+  const [followedIds, setFollowedIds] = useState<string[]>([]);
 
   function toggleLike(postId: string) {
     setPosts((prev) =>
@@ -38,10 +42,53 @@ function App() {
     setPosts((prev) => [newPost, ...prev]);
   }
 
+  function handleDelete(postId: string) {
+    setPosts((prev) => prev.filter((p) => p.id !== postId));
+  }
+
+  function toggleFollow(userId: string) {
+    setFollowedIds((prev) =>
+      prev.includes(userId)
+        ? prev.filter((id) => id !== userId)
+        : [...prev, userId],
+    );
+  }
+
+  const suggestions = users.filter((u) => u.id !== currentUser.id);
+  const normalizedQuery = query.trim().toLowerCase();
+  const visiblePosts = posts
+    .filter((p) => p.content.toLowerCase().includes(normalizedQuery))
+    .toSorted((a, b) =>
+      sortMode === "popular"
+        ? b.likes - a.likes
+        : Date.parse(b.createdAt) - Date.parse(a.createdAt),
+    );
+
   return (
-    <Layout header={<Header />} sidebar={<WhoToFollow users={users} />}>
+    <Layout
+      header={<Header followedCount={followedIds.length} />}
+      sidebar={
+        <WhoToFollow
+          users={suggestions}
+          followedIds={followedIds}
+          onToggleFollow={toggleFollow}
+        />
+      }
+    >
       <NewPostForm onCreate={handleCreate} />
-      <Feed posts={posts} onToggleLike={toggleLike} />
+      <FeedToolbar
+        query={query}
+        onQueryChange={setQuery}
+        sortMode={sortMode}
+        onSortChange={setSortMode}
+      />
+      <Feed
+        posts={visiblePosts}
+        currentUserId={currentUser.id}
+        query={query}
+        onToggleLike={toggleLike}
+        onDelete={handleDelete}
+      />
     </Layout>
   );
 }

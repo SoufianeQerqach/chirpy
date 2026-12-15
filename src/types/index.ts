@@ -27,3 +27,5 @@ export interface ImagePost extends BasePost {
 }
 
 export type Post = TextPost | ImagePost;
+
+export type SortMode = "recent" | "popular";

@@ -7,10 +7,17 @@ import "./PostCard.css";
 
 interface PostCardProps {
   post: Post;
+  canDelete: boolean;
   onToggleLike: () => void;
+  onDelete: () => void;
 }
 
-export function PostCard({ post, onToggleLike }: PostCardProps) {
+export function PostCard({
+  post,
+  canDelete,
+  onToggleLike,
+  onDelete,
+}: PostCardProps) {
   return (
     <article className="post-card">
       <PostHeader author={post.author} createdAt={post.createdAt} />
@@ -28,6 +35,7 @@ export function PostCard({ post, onToggleLike }: PostCardProps) {
         comments={post.comments}
         liked={post.likedByMe}
         onToggleLike={onToggleLike}
+        onDelete={canDelete ? onDelete : undefined}
       />
     </article>
   );

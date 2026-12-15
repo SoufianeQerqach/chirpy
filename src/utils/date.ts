@@ -17,8 +17,8 @@ export function formatRelativeTime(iso: string, now: Date = new Date()): string 
   const target = new Date(iso);
   const diffSeconds = Math.round((target.getTime() - now.getTime()) / 1000);
 
-  if (Math.abs(diffSeconds) < 1) {
-    return rtf.format(0, "second");
+  if (Math.abs(diffSeconds) < 60) {
+    return "à l'instant";
   }
 
   for (const { unit, seconds } of TIME_UNITS) {

@@ -1,6 +1,7 @@
 import { useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
+import type { ChangeEvent, FormEvent, KeyboardEvent } from "react";
 import { MAX_POST_LENGTH, PostSchema } from "../schemas/post";
+import { Field } from "./Field";
 import "./NewPostForm.css";
 
 interface NewPostFormProps {
@@ -26,8 +27,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
     }
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  function submitPost() {
     const res = PostSchema.safeParse({ content });
     if (!res.success) {
       setError(res.error.issues[0]?.message ?? "Contenu invalide");
@@ -38,25 +38,38 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
     setError(null);
   }
 
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    submitPost();
+  }
+
+  function handleKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      submitPost();
+    }
+  }
+
   return (
     <form className="post-form" onSubmit={handleSubmit} noValidate>
-      <label htmlFor="new-post-content" className="sr-only">
-        Nouveau post
-      </label>
-      <textarea
-        id="new-post-content"
-        className="post-form__textarea"
-        rows={3}
-        placeholder="Quoi de neuf ?"
-        value={content}
-        onChange={handleChange}
-        aria-invalid={error !== null}
-      />
-      {error !== null && (
-        <p className="post-form__error" role="alert">
-          {error}
-        </p>
-      )}
+      <Field
+        label="Votre message"
+        htmlFor="new-post-content"
+        labelHidden
+        hint="280 caractères maximum · Ctrl + Entrée pour publier"
+        error={error}
+      >
+        <textarea
+          id="new-post-content"
+          className="post-form__textarea"
+          rows={3}
+          placeholder="Quoi de neuf ?"
+          value={content}
+          onChange={handleChange}
+          onKeyDown={handleKeyDown}
+          aria-invalid={error !== null}
+        />
+      </Field>
       <div className="post-form__footer">
         <span className={counterClass}>{remaining}</span>
         <button
