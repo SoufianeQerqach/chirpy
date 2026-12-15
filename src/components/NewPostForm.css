@@ -1,0 +1,80 @@
+.post-form {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.post-form__textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 84px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text);
+  line-height: 1.5;
+  transition: border-color 0.15s ease;
+}
+
+.post-form__textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.post-form__error {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-danger);
+}
+
+.post-form__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.post-form__counter {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.post-form__counter.is-warning {
+  color: var(--color-warning);
+  font-weight: 600;
+}
+
+.post-form__counter.is-over {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.post-form__submit {
+  padding: 8px 18px;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.post-form__submit:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.post-form__submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

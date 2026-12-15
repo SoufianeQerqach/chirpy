@@ -27,3 +27,22 @@
   background-color: var(--color-accent-soft);
   color: var(--color-accent-hover);
 }
+
+.post-actions__btn--like[aria-pressed="true"] {
+  background-color: var(--color-like-soft);
+  color: var(--color-like);
+}
+
+.post-actions__btn--like[aria-pressed="true"]:hover {
+  background-color: var(--color-like-soft);
+  color: var(--color-like);
+}
+
+.post-actions__btn--delete {
+  margin-left: auto;
+}
+
+.post-actions__btn--delete:hover {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+}
