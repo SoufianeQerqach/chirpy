@@ -3,48 +3,16 @@ import { Feed } from "./components/Feed";
 import { FeedToolbar } from "./components/FeedToolbar";
 import { Header } from "./components/Header";
 import { Layout } from "./components/Layout";
-import { NewPostForm } from "./components/NewPostForm";
 import { WhoToFollow } from "./components/WhoToFollow";
-import { currentUser, posts as initialPosts, users } from "./data/seed";
-import type { Post, SortMode } from "./types";
+import { usePosts } from "./hooks/usePosts";
+import type { SortMode } from "./types";
+import { getSuggestedUsers } from "./utils/users";
 
 function App() {
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const { posts, loading, error } = usePosts();
   const [query, setQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("recent");
   const [followedIds, setFollowedIds] = useState<string[]>([]);
-
-  function toggleLike(postId: string) {
-    setPosts((prev) =>
-      prev.map((p) =>
-        p.id === postId
-          ? {
-              ...p,
-              likedByMe: !p.likedByMe,
-              likes: p.likedByMe ? p.likes - 1 : p.likes + 1,
-            }
-          : p,
-      ),
-    );
-  }
-
-  function handleCreate(content: string) {
-    const newPost: Post = {
-      id: crypto.randomUUID(),
-      kind: "text",
-      author: currentUser,
-      content,
-      createdAt: new Date().toISOString(),
-      likes: 0,
-      comments: 0,
-      likedByMe: false,
-    };
-    setPosts((prev) => [newPost, ...prev]);
-  }
-
-  function handleDelete(postId: string) {
-    setPosts((prev) => prev.filter((p) => p.id !== postId));
-  }
 
   function toggleFollow(userId: string) {
     setFollowedIds((prev) =>
@@ -54,7 +22,11 @@ function App() {
     );
   }
 
-  const suggestions = users.filter((u) => u.id !== currentUser.id);
+  if (loading) return <p>Chargement…</p>;
+  if (error) return <p role="alert">Erreur : {error.message}</p>;
+
+  // v1 : création, like et suppression sont mis de côté (l'état local n'existe plus).
+  const suggestions = getSuggestedUsers(posts, "");
   const normalizedQuery = query.trim().toLowerCase();
   const visiblePosts = posts
     .filter((p) => p.content.toLowerCase().includes(normalizedQuery))
@@ -75,7 +47,6 @@ function App() {
         />
       }
     >
-      <NewPostForm onCreate={handleCreate} />
       <FeedToolbar
         query={query}
         onQueryChange={setQuery}
@@ -84,10 +55,10 @@ function App() {
       />
       <Feed
         posts={visiblePosts}
-        currentUserId={currentUser.id}
+        currentUserId=""
         query={query}
-        onToggleLike={toggleLike}
-        onDelete={handleDelete}
+        onToggleLike={() => {}}
+        onDelete={() => {}}
       />
     </Layout>
   );
