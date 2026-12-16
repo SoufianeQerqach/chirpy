@@ -5,10 +5,17 @@ import { Field } from "./Field";
 import "./NewPostForm.css";
 
 interface NewPostFormProps {
-  onCreate: (content: string) => void;
+  /** Rejette si le serveur refuse : le texte saisi est alors conservé. */
+  onCreate: (content: string) => Promise<void>;
+  isPending?: boolean;
+  serverError?: string | null;
 }
 
-export function NewPostForm({ onCreate }: NewPostFormProps) {
+export function NewPostForm({
+  onCreate,
+  isPending = false,
+  serverError = null,
+}: NewPostFormProps) {
   const [content, setContent] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -27,15 +34,20 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
     }
   }
 
-  function submitPost() {
+  async function submitPost() {
+    if (isPending) return;
     const res = PostSchema.safeParse({ content });
     if (!res.success) {
       setError(res.error.issues[0]?.message ?? "Contenu invalide");
       return;
     }
-    onCreate(res.data.content);
-    setContent("");
-    setError(null);
+    try {
+      await onCreate(res.data.content);
+      setContent("");
+      setError(null);
+    } catch {
+      // L'erreur du serveur est affichée via serverError.
+    }
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -57,7 +69,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         htmlFor="new-post-content"
         labelHidden
         hint="280 caractères maximum · Ctrl + Entrée pour publier"
-        error={error}
+        error={error ?? serverError}
       >
         <textarea
           id="new-post-content"
@@ -67,7 +79,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
           value={content}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
-          aria-invalid={error !== null}
+          aria-invalid={error !== null || serverError !== null}
         />
       </Field>
       <div className="post-form__footer">
@@ -75,9 +87,9 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         <button
           type="submit"
           className="post-form__submit"
-          disabled={content.trim().length === 0}
+          disabled={content.trim().length === 0 || isPending}
         >
-          Poster
+          {isPending ? "Publication…" : "Poster"}
         </button>
       </div>
     </form>

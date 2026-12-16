@@ -1,4 +1,4 @@
-import type { SortMode } from "../types";
+import type { FeedFilter, SortMode } from "../types";
 import "./FeedToolbar.css";
 
 interface FeedToolbarProps {
@@ -6,6 +6,8 @@ interface FeedToolbarProps {
   onQueryChange: (value: string) => void;
   sortMode: SortMode;
   onSortChange: (mode: SortMode) => void;
+  feedFilter: FeedFilter;
+  onFeedFilterChange: (filter: FeedFilter) => void;
 }
 
 export function FeedToolbar({
@@ -13,6 +15,8 @@ export function FeedToolbar({
   onQueryChange,
   sortMode,
   onSortChange,
+  feedFilter,
+  onFeedFilterChange,
 }: FeedToolbarProps) {
   return (
     <div className="feed-toolbar">
@@ -45,6 +49,18 @@ export function FeedToolbar({
           onClick={() => onSortChange("popular")}
         >
           Populaires
+        </button>
+        <button
+          type="button"
+          className="segmented__btn"
+          aria-pressed={feedFilter === "favorites"}
+          onClick={() =>
+            onFeedFilterChange(
+              feedFilter === "favorites" ? "all" : "favorites",
+            )
+          }
+        >
+          Favoris
         </button>
       </div>
     </div>

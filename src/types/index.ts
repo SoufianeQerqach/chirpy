@@ -15,6 +15,8 @@ export interface Post {
   createdAt: string; // date ISO 8601
   likes: number;
   likedByMe: boolean;
+  favoritedByMe: boolean;
 }
 
 export type SortMode = "recent" | "popular";
+export type FeedFilter = "all" | "favorites";
