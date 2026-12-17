@@ -1,0 +1,20 @@
+.profile {
+  max-width: none;
+}
+
+.profile__header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile__name {
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.profile__bio,
+.profile__stats {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+}

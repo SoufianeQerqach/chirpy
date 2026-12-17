@@ -43,3 +43,24 @@
   border-radius: var(--radius-full);
   padding: 4px 12px;
 }
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.header__link {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.header__link.active {
+  color: var(--color-accent);
+}
+
+.site-header__title {
+  text-decoration: none;
+}

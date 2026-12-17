@@ -25,6 +25,11 @@
   min-width: 0;
 }
 
+.layout__body--no-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 720px;
+}
+
 .layout__sidebar {
   position: sticky;
   top: 84px;

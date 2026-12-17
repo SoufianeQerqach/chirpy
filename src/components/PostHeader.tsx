@@ -1,4 +1,5 @@
 import type { User } from "../types";
+import { Link } from "react-router";
 import { formatRelativeTime } from "../utils/date";
 import { Avatar } from "./Avatar";
 import "./PostHeader.css";
@@ -20,8 +21,12 @@ export function PostHeader({ author, createdAt }: PostHeaderProps) {
       <Avatar user={author} size={44} />
       <div className="post-header__meta">
         <div className="post-header__identity">
-          <strong className="post-header__name">{author.displayName}</strong>
-          <span className="post-header__username">@{author.username}</span>
+          <Link className="post-header__name" to={`/profile/${author.username}`}>
+            {author.displayName}
+          </Link>
+          <Link className="post-header__username" to={`/profile/${author.username}`}>
+            @{author.username}
+          </Link>
         </div>
         <time className="post-header__date" dateTime={createdAt} title={fullDate}>
           {relativeDate}

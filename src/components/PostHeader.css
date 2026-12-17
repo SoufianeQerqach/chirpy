@@ -22,11 +22,13 @@
   font-size: 0.98rem;
   font-weight: 700;
   color: var(--color-text);
+  text-decoration: none;
 }
 
 .post-header__username {
   font-size: 0.88rem;
   color: var(--color-text-muted);
+  text-decoration: none;
 }
 
 .post-header__date {
